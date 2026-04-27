@@ -125,15 +125,13 @@ export class CashflowStep1Component implements OnInit {
     if (!this.dataService.EmptyNullOrUndefined(this.calcData.ForeignBuyer)) {
       this.foreignbuyer = this.calcData.ForeignBuyer;
     }
-    if (!this.dataService.EmptyNullOrUndefined(this.calcData.homecurrencyText)) {
-      this.homecurrencyText = this.calcData.homecurrencyText;
-    }
-    if (!this.dataService.EmptyNullOrUndefined(this.calcData.homecurrency)) {
-      this.homecurrency = this.calcData.homecurrency;
-    }
-    if (this.foreignbuyer !== '1') {
-      this.homecurrencyText = 'GBP';
-      this.homecurrency = '1';
+    if (this.foreignbuyer === '1') {
+      if (!this.dataService.EmptyNullOrUndefined(this.calcData.homecurrencyText)) {
+        this.homecurrencyText = this.calcData.homecurrencyText;
+      }
+      if (!this.dataService.EmptyNullOrUndefined(this.calcData.homecurrency)) {
+        this.homecurrency = this.calcData.homecurrency;
+      }
     }
   }
 

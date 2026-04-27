@@ -289,7 +289,7 @@
 .rp-footer-back:hover  { outline-color: rgba(255,255,255,0.4); color: #fff; }
 .rp-footer-share { background: linear-gradient(137deg, rgba(185,204,255,0.04) 0%, rgba(255,255,255,0.06) 100%); outline: 1px solid rgba(255,255,255,0.15); outline-offset: -1px; color: rgba(255,255,255,0.70); }
 .rp-footer-share:hover { outline-color: rgba(255,255,255,0.4); color: #fff; }
-.rp-footer-recalc { background: linear-gradient(90deg, #24BF6B 0%, #2FA3AC 52%, #3889E6 100%); outline: 1px solid rgba(19,33,71,0.40); outline-offset: -1px; color: #fff; }
+.rp-footer-recalc { background: #23B14B; outline: none; border: none; color: #ffffff; font-weight: 500; }
 .rp-footer-recalc:hover { opacity: 0.9; }
 
 /* Modal */
@@ -326,8 +326,8 @@
 @media (max-width: 900px) {
   .sdlt-header { padding: 28px 20px 0; }
   .sdlt-header-inner { padding-bottom: 32px; }
-  .sdlt-kpi-row { grid-template-columns: 1fr; padding: 0 20px 32px; gap: 16px; }
-  .sdlt-kpi { height: auto; gap: 20px; }
+  .rp-kpi-row { grid-template-columns: 1fr; padding: 0 20px 20px; gap: 16px; }
+  .rp-kpi { height: auto; }
   .sdlt-body { padding: 0 20px; gap: 24px; }
   .rp-footer { padding: 12px 16px; gap: 8px; }
   .rp-footer-btn { font-size: 16px; padding: 14px; }
@@ -338,6 +338,13 @@
   .sdlt-sub { font-size: 12px; }
   .sdlt-arow-lbl, .sdlt-arow-val { font-size: 12px; }
   .rp-footer-btn { font-size: 16px; padding: 12px; }
+  .rp-kpi { min-height: 110px; padding-left: 16px; }
+  .rp-kpi-img-wrap { width: 72px; height: 88px; padding: 0px; align-self: center; }
+  .rp-kpi-text-col { padding: 16px 16px 16px 12px; }
+  .rp-kpi-lbl { font-size: 12px; }
+  .rp-kpi-note { font-size: 12px; }
+  .rp-kpi-note--lg { font-size: 12px; }
+  .rp-kpi-val--64 { font-size: 1.4rem; }
 
   /* Band table → stacked cards on mobile */
   .sdlt-tbl thead { display: none; }

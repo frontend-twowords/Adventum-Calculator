@@ -85,6 +85,7 @@ export class CapitalGrowthQueComponent implements OnInit {
   homecurrencyText:string="";
   foreignbuyer = '';
   currencyDropdownOpen = false;
+  homeCurrencyError = false;
   currencySearch = '';
 
   currencies = [
@@ -155,6 +156,7 @@ export class CapitalGrowthQueComponent implements OnInit {
     this.homecurrencyText = code;
     this.currencyDropdownOpen = false;
     this.currencySearch = '';
+    this.homeCurrencyError = false;
     this.homecurrencyChange();
   }
 
@@ -321,14 +323,15 @@ async homecurrencyChange(){
     } else {
       if(!this.dataService.EmptyNullOrUndefined(this.homecurrencyText)){
         this.calcData.homecurrencyText = this.homecurrencyText.toUpperCase();
+        this.homeCurrencyError = false;
       }else{
-        alert('Please select a home currency.');
+        this.homeCurrencyError = true;
         flag=false;
       }
       if(!this.dataService.EmptyNullOrUndefined(this.homecurrency)){
         this.calcData.homecurrency=this.homecurrency;
       }else{
-        alert('Exchange rate could not be loaded. Please try selecting your currency again.');
+        this.homeCurrencyError = true;
         flag=false;
       }
     }

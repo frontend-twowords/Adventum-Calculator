@@ -8,7 +8,6 @@
         <a routerLink="/"><img src="assets/Calci_logo (1).png" alt="Adventum Calculators" class="panel-logo-img"></a>
       </div>
       <div class="hero-card">
-        <p class="hero-pre">Cashflow Calculator</p>
         <h3 class="hero-title" *ngIf="City">Invest in {{City}}'s Future</h3>
         <h3 class="hero-title" *ngIf="!City">Select a City to Begin</h3>
         <p class="hero-body">The UK's fastest-growing property market with 6-8% yields and strong capital appreciation.</p>
@@ -55,7 +54,7 @@
       </div>
 
       <!-- Buyer Status card -->
-      <div class="buyer-card">
+      <div class="buyer-card" *ngIf="City">
         <div class="buyer-card-title">Buyer Status</div>
         <div class="buyer-card-sub">This affects your stamp duty calculation</div>
         <div class="buyer-row">

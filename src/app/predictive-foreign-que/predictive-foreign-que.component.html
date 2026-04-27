@@ -76,7 +76,7 @@
       <div class="pfx-field">
         <div class="pfx-label">Home Currency</div>
         <div class="pfx-custom-select" [class.pfx-custom-select--open]="currencyDropdownOpen">
-          <button type="button" class="pfx-custom-trigger" (click)="currencyDropdownOpen=!currencyDropdownOpen">
+          <button type="button" class="pfx-custom-trigger" [class.error-input]="homeCurrencyError" (click)="currencyDropdownOpen=!currencyDropdownOpen">
             <span [class.pfx-custom-placeholder]="!selectedCurrencyCode">
               {{selectedCurrencyCode ? getCurrencyLabel(selectedCurrencyCode) : 'Select currency'}}
             </span>
@@ -99,6 +99,7 @@
             </div>
           </div>
         </div>
+        <p class="field-error-msg" *ngIf="homeCurrencyError">This field is required</p>
       </div>
 
       <!-- FX Rate -->

@@ -335,6 +335,15 @@ export class CalculatedirrComponent implements OnInit, AfterViewInit {
         const chartW = chart.chartArea.right - chart.chartArea.left;
         const scale = Math.max(chartW / 240, 1);
         const pctSize = Math.round(12 * scale);
+        // chartArea corners — labels anchor here so they never clip
+        const ca = chart.chartArea;
+        const pad = 4;
+        const corners: Record<string, { x: number; y: number; ta: CanvasTextAlign; tb: CanvasTextBaseline }> = {
+          NE: { x: ca.right - pad, y: ca.top    + pad, ta: 'right', tb: 'top'    },
+          NW: { x: ca.left  + pad, y: ca.top    + pad, ta: 'left',  tb: 'top'    },
+          SE: { x: ca.right - pad, y: ca.bottom - pad, ta: 'right', tb: 'bottom' },
+          SW: { x: ca.left  + pad, y: ca.bottom - pad, ta: 'left',  tb: 'bottom' },
+        };
         chart.data.datasets.forEach(function(dataset: any, i: number) {
           const meta = chart.getDatasetMeta(i);
           if (meta.hidden) return;
@@ -348,41 +357,70 @@ export class CalculatedirrComponent implements OnInit, AfterViewInit {
             const outerR = model.outerRadius;
             const cosA = Math.cos(midAngle);
             const sinA = Math.sin(midAngle);
-            const x1 = model.x + cosA * outerR;
-            const y1 = model.y + sinA * outerR;
-            const x2 = model.x + cosA * (outerR + 12);
-            const y2 = model.y + sinA * (outerR + 12);
-            const tickLen = 10;
-            let x3 = x2 + (cosA >= 0 ? tickLen : -tickLen);
-            const y3 = y2;
-            // Measure text and clamp x3 so label stays fully within canvas
-            ctx2.font = `600 ${pctSize}px Inter, sans-serif`;
-            const textW = ctx2.measureText(pct).width;
-            const margin = 6;
-            const logicalW = chart.width;
-            if (cosA < 0) {
-              // left side: right-aligned, left edge = x3 - 5 - textW
-              const minX3 = margin + textW + 5;
-              if (x3 < minX3) x3 = minX3;
+            const cx = model.x;
+            const cy = model.y;
+            // Pick corner by quadrant
+            const key = (sinA <= 0 ? 'N' : 'S') + (cosA >= 0 ? 'E' : 'W');
+            const corner = corners[key];
+            // Direction from arc center toward the corner
+            const dcx = corner.x - cx;
+            const dcy = corner.y - cy;
+            const dcLen = Math.sqrt(dcx * dcx + dcy * dcy);
+            const dirAngle = Math.atan2(dcy, dcx);
+            // Clamp direction to this segment's own arc bounds so the line
+            // never starts on a neighbouring segment
+            const startA = model.startAngle;
+            const endA   = model.endAngle;
+            let normAngle = dirAngle;
+            while (normAngle < startA) normAngle += 2 * Math.PI;
+            while (normAngle >= startA + 2 * Math.PI) normAngle -= 2 * Math.PI;
+            let arcAngle: number;
+            if (normAngle <= endA) {
+              arcAngle = dirAngle; // direction falls inside this arc — use it
             } else {
-              // right side: left-aligned, right edge = x3 + 5 + textW
-              const maxX3 = logicalW - margin - textW - 5;
-              if (x3 > maxX3) x3 = maxX3;
+              // Outside: pick whichever endpoint is angularly closer
+              const dToEnd   = normAngle - endA;
+              const dToStart = startA + 2 * Math.PI - normAngle;
+              arcAngle = dToEnd <= dToStart ? endA : startA;
             }
-            const yTextOffset = sinA > 0 ? pctSize * 0.9 : -pctSize * 0.9;
-            const textY = y3 + yTextOffset;
+            const x1 = cx + Math.cos(arcAngle) * outerR;
+            const y1 = cy + Math.sin(arcAngle) * outerR;
             ctx2.save();
+            ctx2.font = `600 ${pctSize}px Inter, sans-serif`;
+            const tw = ctx2.measureText(pct).width;
+            const th = pctSize;
+            const isTop   = key[0] === 'N';
+            const isRight = key[1] === 'E';
+            // Text bounding box edges
+            const tLeft  = isRight ? corner.x - tw : corner.x;
+            const tRight = isRight ? corner.x      : corner.x + tw;
+            const tTop   = isTop   ? corner.y      : corner.y - th;
+            const tBot   = isTop   ? corner.y + th : corner.y;
+            const isSmall = (val / total) < 0.20;
+            let lineX0: number, lineY0: number, meetX: number, meetY: number;
+            if (isSmall) {
+              // Small segment: start from outer edge at midAngle (edge-centre of the arc)
+              lineX0 = cx + Math.cos(midAngle) * outerR;
+              lineY0 = cy + Math.sin(midAngle) * outerR;
+              meetX = Math.max(tLeft,  Math.min(lineX0, tRight));
+              meetY = Math.max(tTop,   Math.min(lineY0, tBot));
+            } else {
+              // Normal: start from arc edge, aim at centre of near text edge
+              lineX0 = x1;
+              lineY0 = y1;
+              meetX = isRight ? corner.x - tw / 2 : corner.x + tw / 2;
+              meetY = isTop   ? corner.y + th      : corner.y - th;
+            }
             ctx2.strokeStyle = 'rgba(255,255,255,0.35)';
             ctx2.lineWidth = 1;
             ctx2.beginPath();
-            ctx2.moveTo(x1, y1);
-            ctx2.lineTo(x2, y2);
-            ctx2.lineTo(x3, textY);
+            ctx2.moveTo(lineX0, lineY0);
+            ctx2.lineTo(meetX, meetY);
             ctx2.stroke();
             ctx2.fillStyle = '#ffffff';
-            ctx2.textAlign = cosA >= 0 ? 'left' : 'right';
-            ctx2.textBaseline = 'middle';
-            ctx2.fillText(pct, x3 + (cosA >= 0 ? 5 : -5), textY);
+            ctx2.textAlign = corner.ta;
+            ctx2.textBaseline = corner.tb;
+            ctx2.fillText(pct, corner.x, corner.y);
             ctx2.restore();
           });
         });
@@ -393,8 +431,8 @@ export class CalculatedirrComponent implements OnInit, AfterViewInit {
     const fxGrowth = this.TotalReturnOfInvestment - this.RentalIncome - this.capitalAppreciation;
     const isSmallScreen = window.innerWidth <= 810;
     const chartPadding = isSmallScreen
-      ? { top: 40, right: 40, bottom: 40, left: 40 }
-      : { top: 60, right: 60, bottom: 60, left: 60 };
+      ? { top: 65, right: 65, bottom: 65, left: 65 }
+      : { top: 80, right: 80, bottom: 80, left: 80 };
     var myPieChart = new Chart(ctxpie, {
       type: 'doughnut',
       data: {

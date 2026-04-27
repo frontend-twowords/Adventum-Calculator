@@ -220,3 +220,7 @@ h3.panel-hero-title strong { font-weight: 400; }
 /* OLD CSS COMMENTED OUT - see git history */
 
 .panel-logo-img { height: 48px; width: auto; display: block; }
+
+@media (min-width: 1440px) {
+  .field-label { font-size: 18px; }
+}

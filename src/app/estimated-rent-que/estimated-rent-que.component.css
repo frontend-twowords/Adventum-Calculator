@@ -11,6 +11,7 @@
 /* ===== Left Panel ===== */
 .ewr-panel-left {
   position: relative;
+  background: linear-gradient(160deg, #0a1628 0%, #1a2d4f 100%);
   display: flex;
   flex-direction: column;
   height: 100vh;
@@ -21,19 +22,17 @@
   position: absolute;
   inset: 0;
   background: url('/assets/Image_calci.png') center top/cover no-repeat;
-  background-color: #000;
+  opacity: 0.35;
 }
-/* Overlay gradient on top of photo */
+/* Overlay removed — image visible at opacity */
 .ewr-panel-left-overlay {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(0,24,88,0) 0%, rgba(0,0,0,1) 63%),
-    linear-gradient(180deg, rgba(0,24,88,0.35) 0%, rgba(0,0,0,0.35) 100%);
+  background: transparent;
 }
 .ewr-panel-left-inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -69,13 +68,11 @@
 
 /* Live Rent Card */
 .ewr-rent-card {
-  background: linear-gradient(315deg, rgba(44.50,96.85,237.35,0.20) 0%, rgba(16,24,43,0.20) 100%),
-              linear-gradient(137deg, rgba(185,204,255,0.08) 0%, rgba(255,255,255,0.12) 100%);
-  outline: 1px solid rgba(255,255,255,0.15);
-  outline-offset: -1px;
-  border-radius: 10px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
   padding: 28px;
-  backdrop-filter: blur(9px);
+  backdrop-filter: blur(10px);
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -109,36 +106,32 @@ h3.ewr-rent-title {
   gap: 8px;
 }
 .ewr-rs {
-  background: linear-gradient(315deg, rgba(44.50,96.85,237.35,0.20) 0%, rgba(16,24,43,0.20) 100%),
-              linear-gradient(137deg, rgba(185,204,255,0.08) 0%, rgba(255,255,255,0.12) 100%);
-  border-radius: 10px;
-  padding: 16px;
-  backdrop-filter: blur(9px);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
 }
 .ewr-rs--accent {
-  background: linear-gradient(221deg, rgba(36,177,75,0.10) 0%, rgba(36,177,75,0.10) 100%),
-              linear-gradient(315deg, rgba(44.50,96.85,237.35,0.20) 0%, rgba(16,24,43,0.20) 100%),
-              linear-gradient(137deg, rgba(185,204,255,0.08) 0%, rgba(255,255,255,0.12) 100%);
-  outline: 1px solid rgba(36,177,75,0.50);
-  outline-offset: -1px;
+  background: rgba(34,197,94,0.10);
+  border-color: rgba(34,197,94,0.22);
 }
 .ewr-rs-lbl {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 400;
-  color: rgba(255,255,255,0.70);
+  color: rgba(255,255,255,0.5);
   text-transform: uppercase;
   letter-spacing: 0.8px;
+  margin-bottom: 8px;
 }
 .ewr-rs-val {
   font-size: 1.4rem;
-  font-weight: 500;
-  line-height: 1.4em;
+  font-weight: 700;
+  line-height: 1.1;
   color: #fff;
 }
-.ewr-rs-val--green { color: #49FF7B; }
+.ewr-rs-val--green { color: #22c55e; }
 
 /* ===== Right Panel ===== */
 .ewr-panel-right {
@@ -254,7 +247,7 @@ h3.ewr-rent-title {
 }
 .ewr-input-wrap:focus-within { border-color: #132147; }
 .ewr-input-pre {
-  padding: 13px 14px;
+  padding: 14px;
   background: #f9fafb;
   font-size: 16px;
   font-weight: 500;
@@ -263,7 +256,7 @@ h3.ewr-rent-title {
   flex-shrink: 0;
 }
 .ewr-input-suf {
-  padding: 13px 14px;
+  padding: 14px;
   background: #f9fafb;
   font-size: 16px;
   color: #6b7280;
@@ -273,10 +266,9 @@ h3.ewr-rent-title {
 }
 .ewr-inp {
   flex: 1;
-  height: 50px;
   border: none;
   outline: none;
-  padding: 13px 16px;
+  padding: 14px 16px;
   font-size: 16px;
   font-weight: 500;
   color: #132147;
@@ -405,8 +397,8 @@ h3.ewr-rent-title {
 .ewr-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 20px 48px;
+  gap: 12px;
+  padding: 28px 48px;
   margin-bottom: 0;
   border-top: 1px solid #f3f4f6;
   background: #fff;
@@ -418,7 +410,7 @@ h3.ewr-rent-title {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 50px;
+  padding: 14px;
   border: 1.5px solid #e5e7eb;
   border-radius: 12px;
   background: #fff;
@@ -432,8 +424,8 @@ h3.ewr-rent-title {
 .ewr-btn-back:hover { border-color: #132147; color: #132147; }
 .ewr-btn-continue {
   flex: 2;
-  height: 50px;
-  background: #23B14B;
+  padding: 14px;
+  background: #132147;
   outline: none;
   border: none;
   border-radius: 12px;
@@ -441,12 +433,13 @@ h3.ewr-rent-title {
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: background 0.2s;
   font-family: 'Inter Display', 'Inter', sans-serif;
 }
-.ewr-btn-continue:hover { opacity: 0.92; }
+.ewr-btn-continue:hover { background: #0d1730; }
 
 .error-input { border-color: #ef4444 !important; }
+.field-error-msg { font-size: 12px; color: #ef4444; margin: 6px 0 0; }
 
 /* ===== Responsive ===== */
 @media (max-width: 900px) {
@@ -467,8 +460,8 @@ h3.ewr-rent-title {
   h3.ewr-rent-title { font-size: 13px; }
   .ewr-rent-sub { display: none; }
   .ewr-rent-stats { grid-template-columns: 1fr 1fr; gap: 5px; }
-  .ewr-rs { padding: 7px 9px; gap: 4px; }
-  .ewr-rs-lbl { font-size: 8px; letter-spacing: 0.4px; }
+  .ewr-rs { padding: 7px 9px; }
+  .ewr-rs-lbl { font-size: 8px; letter-spacing: 0.4px; margin-bottom: 2px; }
   .ewr-rs-val { font-size: 14px; line-height: 1.1; }
   .ewr-panel-right { position: fixed; top: 30vh; left: 0; right: 0; bottom: 0; height: auto; overflow-y: auto; }
   .ewr-panel-right-inner { padding: 16px 16px 16px; }
@@ -494,3 +487,7 @@ h3.ewr-rent-title {
 }
 
 .panel-logo-img { height: 48px; width: auto; display: block; }
+
+@media (min-width: 1440px) {
+  .ewr-label { font-size: 18px; }
+}

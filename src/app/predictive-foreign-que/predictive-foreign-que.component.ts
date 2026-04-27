@@ -18,6 +18,7 @@ export class PredictiveForeignQueComponent implements OnInit {
   selectedCurrencySymbol = '';
   foreignbuyer = '';
   currencyDropdownOpen = false;
+  homeCurrencyError = false;
   currencySearch = '';
 
   periodOptions = [5, 10, 15, 20, 25];
@@ -156,6 +157,7 @@ export class PredictiveForeignQueComponent implements OnInit {
       this.selectedCurrencySymbol = found.sym;
       this.homecurrency = parseFloat(found.rate.toFixed(1));
       this.currencyDropdownOpen = false;
+      this.homeCurrencyError = false;
       this.currencySearch = '';
       this.fetchLiveRate(found.code);
       this.calcLive();
@@ -198,12 +200,15 @@ export class PredictiveForeignQueComponent implements OnInit {
 
     if (this.selectedCurrencyCode) {
       this.calcData.homecurrencyText = this.selectedCurrencyCode;
+      this.homeCurrencyError = false;
     } else {
+      this.homeCurrencyError = true;
       flag = false;
     }
     if (!this.dataService.EmptyNullOrUndefined(this.homecurrency)) {
       this.calcData.homecurrency = this.homecurrency;
     } else {
+      this.homeCurrencyError = true;
       flag = false;
     }
 

@@ -10,7 +10,7 @@
 /* ── LEFT PANEL ── */
 .panel-left {
   position: relative;
-  background: linear-gradient(160deg, #050e1f 0%, #0a1a35 40%, #112040 100%);
+  background: linear-gradient(160deg, #0a1628 0%, #1a2d4f 100%);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -21,17 +21,11 @@
   position: absolute;
   inset: 0;
   background: url('/assets/Image_calci.png') center/cover no-repeat;
-  opacity: 0.25;
-}
-.panel-left::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(5,14,31,0.96) 0%, rgba(10,26,53,0.5) 60%, rgba(5,14,31,0.3) 100%);
+  opacity: 0.35;
 }
 .pl-inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -43,21 +37,21 @@
 
 /* CF card */
 .cf-card {
-  background: rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.07);
   border: 1px solid rgba(255,255,255,0.12);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(10px);
   border-radius: 16px;
   padding: 28px;
   margin-top: auto;
 }
-h3.cf-card-title { font-family: 'Inter Display', 'Inter', sans-serif; font-size: 1.5rem; font-weight: 400; line-height: 1.4em; color: #fff; margin-bottom: 4px; }
+h3.cf-card-title { font-family: 'Inter Display', 'Inter', sans-serif; font-size: 1.5rem; font-weight: 400; line-height: 1.3; color: #fff; margin-bottom: 8px; }
 h3.cf-card-title strong { font-weight: 400; }
-.cf-card-sub { font-family: 'Inter Display', 'Inter', sans-serif; font-size: 16px; font-weight: 300; line-height: 1.6em; letter-spacing: -0.02em; color: rgba(255,255,255,0.45); margin-bottom: 20px; }
-.cf-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.cfs { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 14px; }
-.cfs.acc { background: rgba(34,197,94,0.08); border-color: rgba(34,197,94,0.15); }
-.cfs-l { font-family: 'Inter Display', 'Inter', sans-serif; font-size: 12px; font-weight: 300; line-height: 1.6em; letter-spacing: 0.8px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 6px; }
-.cfs-v { font-family: 'Inter Display', 'Inter', sans-serif; font-size: 1.2rem; font-weight: 400; line-height: 1.4em; color: #fff; }
+.cf-card-sub { font-family: 'Inter Display', 'Inter', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.6; letter-spacing: -0.02em; color: rgba(255,255,255,0.6); margin-bottom: 24px; }
+.cf-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cfs { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; }
+.cfs.acc { background: rgba(34,197,94,0.10); border-color: rgba(34,197,94,0.22); }
+.cfs-l { font-family: 'Inter Display', 'Inter', sans-serif; font-size: 10px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.8px; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+.cfs-v { font-family: 'Inter Display', 'Inter', sans-serif; font-size: 1.4rem; font-weight: 700; line-height: 1.1; color: #fff; }
 .cfs.acc .cfs-v { color: #22c55e; }
 
 /* ── RIGHT PANEL ── */
@@ -76,11 +70,11 @@ h3.cf-card-title strong { font-weight: 400; }
 }
 
 /* Topbar */
-.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
 .loc-pill {
   display: flex; align-items: center; gap: 6px;
   border: 1.5px solid #e5e7eb; border-radius: 50px;
-  padding: 8px 16px; font-family: 'Inter Display', 'Inter', sans-serif; font-size: 16px; font-weight: 300; line-height: 1.6em; letter-spacing: -0.02em; color: #132147;
+  padding: 8px 16px; font-family: 'Inter Display', 'Inter', sans-serif; font-size: 16px; font-weight: 500; line-height: 1.6em; letter-spacing: -0.02em; color: #132147;
 }
 
 /* Headings */
@@ -90,7 +84,7 @@ h3.cf-card-title strong { font-weight: 400; }
 /* 3-col fields row */
 .fields-row { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 18px; }
 .field-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.field-lbl { font-family: 'Inter Display', 'Inter', sans-serif; font-size: 16px; font-weight: 500; line-height: 1.6em; letter-spacing: -0.02em; color: #132147; }
+.field-lbl { font-family: 'Inter Display', 'Inter', sans-serif; font-size: 16px; font-weight: 500; line-height: 1.6em; letter-spacing: -0.02em; color: #132147; display: flex; align-items: center; justify-content: space-between; }
 .field-sub { font-family: 'Inter Display', 'Inter', sans-serif; font-size: 12px; font-weight: 300; line-height: 1.6em; letter-spacing: -0.02em; color: #9ca3af; }
 
 /* Input card — same as iw style from step1/2 */
@@ -101,19 +95,19 @@ h3.cf-card-title strong { font-weight: 400; }
 .input-card:focus-within { border-color: #132147; }
 .inp-val {
   flex: 1; border: none; outline: none;
-  padding: 12px 14px; font-family: 'Inter Display', 'Inter', sans-serif; font-size: 16px; font-weight: 500; line-height: 1.6em; letter-spacing: 0; color: #132147;
+  padding: 14px 16px; font-family: 'Inter Display', 'Inter', sans-serif; font-size: 16px; font-weight: 500; line-height: 1.6em; letter-spacing: 0; color: #132147;
   background: #fff; min-width: 0;
 }
 .inp-val::placeholder { color: #9ca3af; font-weight: 400; }
 .inp-unit {
-  padding: 12px 14px; background: #f9fafb; font-family: 'Inter Display', 'Inter', sans-serif; font-size: 16px; font-weight: 300; line-height: 1.6em; letter-spacing: -0.02em; color: #6b7280;
+  padding: 14px; background: #f9fafb; font-family: 'Inter Display', 'Inter', sans-serif; font-size: 16px; font-weight: 300; line-height: 1.6em; letter-spacing: -0.02em; color: #6b7280;
   border-left: 1px solid #e5e7eb; flex-shrink: 0;
 }
 
 /* Select inside input-card */
 .inp-sel {
   flex: 1; border: none; outline: none; background: transparent;
-  padding: 12px 14px; font-family: 'Inter Display', 'Inter', sans-serif; font-size: 16px; font-weight: 500; line-height: 1.6em; letter-spacing: 0; color: #132147;
+  padding: 14px 16px; font-family: 'Inter Display', 'Inter', sans-serif; font-size: 16px; font-weight: 500; line-height: 1.6em; letter-spacing: 0; color: #132147;
   appearance: none; cursor: pointer; min-width: 0;
 }
 .sel-arrow { flex-shrink: 0; margin-right: 14px; pointer-events: none; }
@@ -138,18 +132,18 @@ h3.cf-card-title strong { font-weight: 400; }
 
 /* Actions */
 .actions {
-  display: flex; gap: 10px; padding-top: 20px;
+  display: flex; gap: 12px; padding-top: 28px;
   margin-top: auto; margin-bottom: 0; padding-bottom: 20px; border-top: 1px solid #f3f4f6;
 }
 .btn-back {
-  flex: 1; padding: 13px; border-radius: 12px; border: 1.5px solid #e5e7eb;
+  flex: 1; padding: 14px; border-radius: 12px; border: 1.5px solid #e5e7eb;
   background: #fff; font-family: 'Inter Display', 'Inter', sans-serif; font-size: 16px; font-weight: 500; line-height: 1.6em; letter-spacing: 0; color: #6b7280;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s;
 }
 .btn-back:hover { border-color: #132147; color: #132147; }
 .btn-cont {
-  flex: 2; padding: 13px; border-radius: 12px; background: #132147;
+  flex: 2; padding: 14px; border-radius: 12px; background: #132147;
   border: none; color: #fff; font-family: 'Inter Display', 'Inter', sans-serif; font-size: 16px; font-weight: 600; line-height: 1.6em; letter-spacing: 0;
   cursor: pointer; transition: background 0.2s;
 }
@@ -180,12 +174,12 @@ h3.cf-card-title strong { font-weight: 400; }
   .logo-wrap { flex-shrink: 0; }
   .panel-logo-img { height: 22px; }
   .cf-card { margin-top: 0; padding: 10px 12px; }
-  h3.cf-card-title { font-size: 16px; margin-bottom: 3px; }
+  h3.cf-card-title { font-size: 13px; margin-bottom: 4px; line-height: 1.3; }
   .cf-card-sub { display: none; }
   .cf-stats { grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 6px; }
   .cfs { padding: 6px 9px; }
-  .cfs-l { font-size: 8px; margin-bottom: 2px; }
-  .cfs-v { font-size: 13px; }
+  .cfs-l { font-size: 8px; margin-bottom: 2px; letter-spacing: 0.4px; }
+  .cfs-v { font-size: 13px; line-height: 1.1; }
   .panel-right { position: fixed; top: 30vh; left: 0; right: 0; bottom: 0; height: auto; overflow-y: auto; }
   .pr-inner { padding: 16px 16px 28px; min-height: 100%; display: flex; flex-direction: column; }
   .fields-row { flex-direction: column; }
@@ -212,3 +206,7 @@ h3.cf-card-title strong { font-weight: 400; }
   .fields-row { grid-template-columns: 1fr; }
 }
 
+
+@media (min-width: 1440px) {
+  .field-lbl { font-size: 18px; }
+}

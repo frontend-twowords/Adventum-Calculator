@@ -471,8 +471,7 @@ h3.panel-hero-title strong { font-weight: 400; }
   margin-top: auto;
   padding-top: 28px;
   border-top: 1px solid #f3f4f6;
-  margin-bottom: 0;
-  padding-bottom: 28px;
+  margin-bottom: 2px;
 }
 
 .btn-back-outline {
@@ -573,3 +572,7 @@ html , body { width: 100%; overflow-x: hidden; }
 ── */
 
 .panel-logo-img { height: 48px; width: auto; display: block; }
+
+@media (min-width: 1440px) {
+  .field-label { font-size: 18px; }
+}

@@ -198,7 +198,7 @@ h3.panel-hero-title { font-size: 1.5rem; font-weight: 400; line-height: 1.3; fon
 
 /* SDLT Banner */
 .sdlt-card {
-  background: linear-gradient(315deg, #2D61ED 0%, #10182B 100%);
+  background: #132147;
   border-radius: 12px;
   padding: 14px 18px;
   display: flex;
@@ -313,9 +313,8 @@ h3.panel-hero-title { font-size: 1.5rem; font-weight: 400; line-height: 1.3; fon
   grid-template-columns: 1fr 1.8fr;
   gap: 12px;
   margin-top: auto;
-  margin-bottom: 0;
-  padding-top: 16px;
-  padding-bottom: 16px;
+  margin-bottom: 2px;
+  padding-top: 28px;
   border-top: 1px solid #f3f4f6;
 }
 
@@ -447,3 +446,7 @@ h3.panel-hero-title { font-size: 1.5rem; font-weight: 400; line-height: 1.3; fon
   .section-title { font-size: 2.0rem; }
 }
 
+
+@media (min-width: 1440px) {
+  .field-label { font-size: 18px; }
+}

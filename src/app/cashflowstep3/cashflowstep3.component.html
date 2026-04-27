@@ -71,7 +71,10 @@
 
         <!-- Rental Growth -->
         <div class="field-col">
-          <div class="field-lbl">Rental Growth p.a.</div>
+          <div class="field-lbl">
+            Rental Growth p.a.
+            <span class="app-hint">UK average: 2–4%</span>
+          </div>
           <div class="input-card">
             <input class="inp-val" type="text" autocomplete="off"
               (keyup)="rentalGrowthEscalation=validation.appendPercent($event,rentalGrowthEscalation); updatePreview()"
@@ -80,7 +83,6 @@
               [(ngModel)]="rentalGrowthEscalation">
             <span class="inp-unit">%</span>
           </div>
-          <span class="app-hint">UK average: 2–4%</span>
         </div>
 
       </div>

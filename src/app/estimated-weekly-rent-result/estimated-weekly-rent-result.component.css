@@ -367,7 +367,7 @@
 .rp-footer-back:hover  { outline-color: rgba(255,255,255,0.5); color: #ffffff; }
 .rp-footer-share { background: transparent; outline: 1px solid rgba(255,255,255,0.2); outline-offset: -1px; color: rgba(255,255,255,0.7); }
 .rp-footer-share:hover { outline-color: rgba(255,255,255,0.5); color: #ffffff; }
-.rp-footer-recalc { background: linear-gradient(90deg, #24BF6B 0%, #2FA3AC 52%, #3889E6 100%); outline: 1px solid rgba(19,33,71,0.40); outline-offset: -1px; color: #ffffff; }
+.rp-footer-recalc { background: #23B14B; outline: none; border: none; color: #ffffff; font-weight: 500; }
 .rp-footer-recalc:hover { opacity: 0.9; }
 
 @media (max-width: 810px) {
@@ -375,6 +375,14 @@
   .rp-footer-btn { font-size: 12px; padding: 12px 16px; }
   .ewr-rp-title { font-size: 1.6rem; }
   .ewr-arow-lbl, .ewr-arow-val, .ewr-brow { font-size: 12px; }
+  .rp-kpi-row { grid-template-columns: 1fr; padding: 0 16px 20px; gap: 16px; }
+  .rp-kpi { height: auto; min-height: 110px; padding-left: 16px; }
+  .rp-kpi-img-wrap { width: 72px; height: 88px; padding: 0px; align-self: center; }
+  .rp-kpi-text-col { padding: 16px 16px 16px 12px; }
+  .rp-kpi-lbl { font-size: 12px; }
+  .rp-kpi-note { font-size: 12px; }
+  .rp-kpi-note--lg { font-size: 12px; }
+  .rp-kpi-val--64 { font-size: 1.4rem; }
 }
 
 @media (max-width: 1200px) {

@@ -80,7 +80,7 @@
       <div class="ewr-field" *ngIf="foreignbuyer==='1'">
         <div class="ewr-label">Home Currency</div>
         <div class="ewr-custom-select" [class.ewr-custom-select--open]="currencyDropdownOpen">
-          <button type="button" class="ewr-custom-trigger" (click)="currencyDropdownOpen=!currencyDropdownOpen">
+          <button type="button" class="ewr-custom-trigger" [class.error-input]="homeCurrencyError" (click)="currencyDropdownOpen=!currencyDropdownOpen">
             <span [class.ewr-custom-placeholder]="!homecurrencyText">{{homecurrencyText ? selectedCurrencyName : 'Select currency'}}</span>
             <svg class="ewr-custom-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </button>
@@ -101,6 +101,7 @@
             </div>
           </div>
         </div>
+        <p class="field-error-msg" *ngIf="homeCurrencyError">This field is required</p>
       </div>
 
       <!-- FX Rate (foreign buyers only) -->

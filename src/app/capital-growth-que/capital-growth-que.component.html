@@ -57,12 +57,40 @@
         <p class="cg-subtitle">Estimate long-term property value growth in GBP and your home currency.</p>
       </div>
 
+      <!-- Home Currency (foreign buyers only) -->
+      <div class="cg-field" *ngIf="foreignbuyer==='1'">
+        <div class="cg-label">Home Currency</div>
+        <div class="cg-custom-select" [class.cg-custom-select--open]="currencyDropdownOpen">
+          <button type="button" class="cg-custom-trigger" [class.error-input]="homeCurrencyError" (click)="currencyDropdownOpen=!currencyDropdownOpen">
+            <span [class.cg-custom-placeholder]="!homecurrencyText">{{homecurrencyText ? selectedCurrencyName : 'Select currency'}}</span>
+            <svg class="cg-custom-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="cg-custom-dropdown" *ngIf="currencyDropdownOpen">
+            <div class="cg-custom-search-wrap">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input class="cg-custom-search" type="text" placeholder="Search currency..." [(ngModel)]="currencySearch" (click)="$event.stopPropagation()" autocomplete="off">
+            </div>
+            <div class="cg-custom-list">
+              <div *ngFor="let c of filteredCurrencies"
+                class="cg-custom-option"
+                [class.cg-custom-option--selected]="c.code===homecurrencyText"
+                (click)="selectCurrency(c.code)">
+                <span class="cg-cdd-name">{{c.name.replace(' (' + c.code + ')', '')}}</span>
+                <span class="cg-cdd-code">{{c.code}}</span>
+              </div>
+              <div *ngIf="filteredCurrencies.length===0" class="cg-custom-empty">No results</div>
+            </div>
+          </div>
+        </div>
+        <p class="field-error-msg" *ngIf="homeCurrencyError">This field is required</p>
+      </div>
+
       <!-- Property Value -->
       <div class="cg-field">
         <div class="cg-label">
           Property Value
           <span class="app-hint">
-     
+
             UK avg: £280k
           </span>
         </div>
@@ -121,33 +149,6 @@
           <button class="cg-pill" [class.cg-pill--active]="investedTenure==='5'"  (click)="investedTenure='5'">5 Yrs</button>
           <button class="cg-pill" [class.cg-pill--active]="investedTenure==='10'" (click)="investedTenure='10'">10 Yrs</button>
           <button class="cg-pill" [class.cg-pill--active]="investedTenure==='15'" (click)="investedTenure='15'">15 Yrs</button>
-        </div>
-      </div>
-
-      <!-- Home Currency (foreign buyers only) -->
-      <div class="cg-field" *ngIf="foreignbuyer==='1'">
-        <div class="cg-label">Home Currency</div>
-        <div class="cg-custom-select" [class.cg-custom-select--open]="currencyDropdownOpen">
-          <button type="button" class="cg-custom-trigger" (click)="currencyDropdownOpen=!currencyDropdownOpen">
-            <span [class.cg-custom-placeholder]="!homecurrencyText">{{homecurrencyText ? selectedCurrencyName : 'Select currency'}}</span>
-            <svg class="cg-custom-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
-          <div class="cg-custom-dropdown" *ngIf="currencyDropdownOpen">
-            <div class="cg-custom-search-wrap">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-              <input class="cg-custom-search" type="text" placeholder="Search currency..." [(ngModel)]="currencySearch" (click)="$event.stopPropagation()" autocomplete="off">
-            </div>
-            <div class="cg-custom-list">
-              <div *ngFor="let c of filteredCurrencies"
-                class="cg-custom-option"
-                [class.cg-custom-option--selected]="c.code===homecurrencyText"
-                (click)="selectCurrency(c.code)">
-                <span class="cg-cdd-name">{{c.name.replace(' (' + c.code + ')', '')}}</span>
-                <span class="cg-cdd-code">{{c.code}}</span>
-              </div>
-              <div *ngIf="filteredCurrencies.length===0" class="cg-custom-empty">No results</div>
-            </div>
-          </div>
         </div>
       </div>
 
