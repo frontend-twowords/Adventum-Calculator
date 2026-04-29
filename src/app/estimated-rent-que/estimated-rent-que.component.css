@@ -453,16 +453,16 @@ h3.ewr-rent-title {
   .panel-logo { display: flex; flex-shrink: 0; }
   .panel-logo-img { height: 22px; }
   .ewr-rent-card {
-    margin-top: 0;
+    margin-top: 0; padding: 10px 12px; gap: 6px;
     display: flex; flex-direction: column;
   }
-  .ewr-rent-heading { margin-bottom: 4px; }
-  h3.ewr-rent-title { font-size: 13px; }
+  .ewr-rent-heading { margin-bottom: 0; }
+  h3.ewr-rent-title { font-size: 16px; }
   .ewr-rent-sub { display: none; }
   .ewr-rent-stats { grid-template-columns: 1fr 1fr; gap: 5px; }
   .ewr-rs { padding: 7px 9px; }
   .ewr-rs-lbl { font-size: 8px; letter-spacing: 0.4px; margin-bottom: 2px; }
-  .ewr-rs-val { font-size: 14px; line-height: 1.1; }
+  .ewr-rs-val { font-size: 16px; line-height: 1.1; }
   .ewr-panel-right { position: fixed; top: 30vh; left: 0; right: 0; bottom: 0; height: auto; overflow-y: auto; }
   .ewr-panel-right-inner { padding: 16px 16px 16px; }
   .ewr-actions { padding: 12px 16px 28px; }

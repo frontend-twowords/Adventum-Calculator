@@ -461,16 +461,16 @@ h3.pfx-card-title strong { font-weight: 400; }
   .panel-logo, .pfx-logo-wrap { display: flex; flex-shrink: 0; }
   .panel-logo-img { height: 22px; }
   .pfx-card {
-    margin-top: 0;
+    margin-top: 0; padding: 10px 12px;
     display: flex; flex-direction: column;
   }
-  h3.pfx-card-title { font-size: 13px; margin: 0 0 4px; }
+  h3.pfx-card-title { font-size: 16px; margin: 0 0 4px; }
   .pfx-card-sub { display: none; }
   .pfx-stats { grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 6px; }
   .pfx-stat { padding: 7px 9px; }
   .pfx-stat-lbl { font-size: 8px; margin-bottom: 2px; letter-spacing: 0.4px; }
-  .pfx-stat-val { font-size: 14px; }
-  .pfx-stat--accent .pfx-stat-val { font-size: 13px; }
+  .pfx-stat-val { font-size: 16px; }
+  .pfx-stat--accent .pfx-stat-val { font-size: 16px; }
   .pfx-panel-right { position: fixed; top: 30vh; left: 0; right: 0; bottom: 0; height: auto; overflow-y: auto; }
   .pfx-panel-right-inner { padding: 16px 16px 16px; }
   .pfx-actions { padding: 12px 16px 28px; }

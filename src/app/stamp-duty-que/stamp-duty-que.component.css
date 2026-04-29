@@ -445,7 +445,7 @@ h3.sdlt-card-title strong { font-weight: 400; }
   .sdlt-stats { grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 6px; }
   .sdlt-stat { padding: 7px 9px; }
   .sdlt-stat-lbl { font-size: 8px; margin-bottom: 2px; letter-spacing: 0.4px; }
-  .sdlt-stat-val { font-size: 14px; }
+  .sdlt-stat-val { font-size: 16px; }
   .sdlt-panel-right { position: fixed; top: 30vh; left: 0; right: 0; bottom: 0; height: auto; overflow-y: auto; }
   .sdlt-panel-right-inner { padding: 16px 16px 16px; }
   .sdlt-actions { padding: 12px 16px 28px; }

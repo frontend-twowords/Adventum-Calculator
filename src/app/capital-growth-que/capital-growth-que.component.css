@@ -392,12 +392,12 @@ h3.cg-preview-title strong { font-weight: 400; }
     margin-top: 0; padding: 10px 12px;
     display: flex; flex-direction: column;
   }
-  h3.cg-preview-title { font-size: 13px; margin: 0 0 4px; }
+  h3.cg-preview-title { font-size: 16px; margin: 0 0 4px; }
   .cg-preview-sub { display: none; }
   .cg-preview-grid { grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 6px; }
   .cg-preview-item { padding: 7px 9px; }
   .cg-preview-lbl { font-size: 8px; margin-bottom: 2px; letter-spacing: 0.4px; }
-  .cg-preview-val { font-size: 14px; }
+  .cg-preview-val { font-size: 16px; }
   .cg-preview-note { font-size: 8px; margin-top: 1px; }
   .cg-panel-right { position: fixed; top: 30vh; left: 0; right: 0; bottom: 0; height: auto; min-height: 0; overflow-y: auto; }
   .cg-panel-right-inner { padding: 16px 16px 28px; }

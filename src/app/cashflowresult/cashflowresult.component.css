@@ -115,7 +115,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  padding: 24px 40px 32px;
+  padding: 24px 0 32px;
 }
 .rp-kpi {
   height: 148px;
@@ -312,20 +312,19 @@
   bottom: 0; left: 0; right: 0;
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px 40px;
-  background: rgba(8,14,30,0.95);
-  backdrop-filter: blur(16px);
+  gap: 12px;
+  padding: 14px 48px;
+  background: rgba(12,26,46,0.96);
+  backdrop-filter: blur(12px);
   border-top: 1px solid rgba(255,255,255,0.08);
   z-index: 100;
 }
 
 .rp-footer-btn {
   flex: 1 1 0;
-  height: 63px;
-  padding: 0 24px;
+  padding: 16px 24px;
   border-radius: 10px;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 500;
   font-family: 'Inter Display', 'Inter', sans-serif;
   cursor: pointer;
@@ -334,6 +333,7 @@
   justify-content: center;
   gap: 8px;
   transition: all 0.2s;
+  float: none;
 }
 .rp-footer-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
@@ -395,6 +395,7 @@
 /* ─── Responsive ─── */
 @media (max-width: 1200px) {
   .rp-kpi__value { font-size: 40px; }
+  .rp-kpi-row { gap: 10px; }
 }
 
 @media (max-width: 900px) {
@@ -402,7 +403,7 @@
   .rp-body { padding: 0 20px 120px; }
   .rp-kpi-row { grid-template-columns: 1fr; }
   .rp-footer { padding: 12px 16px; gap: 8px; }
-  .rp-footer-btn { font-size: 16px; height: 52px; }
+  .rp-footer-btn { font-size: 16px; padding: 14px 24px; }
   .rp-table-header, .rp-table-row { grid-template-columns: 50px 1fr 1fr 1fr 1fr 1fr 1fr; }
   .rp-td, .rp-th { font-size: 14px; }
 }
@@ -425,7 +426,7 @@
   .rp-kpi-note { font-size: 12px; }
   .rp-kpi-note--lg { font-size: 12px; }
   .rp-kpi-val--64 { font-size: 1.4rem; }
-  .rp-footer .btn-back, .rp-footer .btn-recalc { font-size: 13px; padding: 10px 16px; }
+  .rp-footer-btn { font-size: 13px; padding: 10px 16px; }
 
   /* Year-by-Year: replace wide grid table with per-row cards */
   .rp-table-header { display: none; }
