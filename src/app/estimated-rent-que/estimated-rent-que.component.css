@@ -52,7 +52,7 @@
   gap: 10px;
   font-size: 18px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
   color: #fff;
   text-transform: uppercase;
   font-family: 'Montserrat', 'Inter', sans-serif;
@@ -95,7 +95,7 @@ h3.ewr-rent-title {
 .ewr-rent-sub {
   font-size: 16px;
   font-weight: 400;
-  color: rgba(255,255,255,0.55);
+  color: rgba(255,255,255,0.6);
   margin: 0;
   line-height: 1.6em;
   letter-spacing: -0.02em;
@@ -144,7 +144,9 @@ h3.ewr-rent-title {
 .ewr-panel-right-inner {
   flex: 1;
   overflow-y: auto;
-  padding: 36px 48px 24px;
+  padding: 36px 48px;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Topbar */
@@ -174,7 +176,7 @@ h3.ewr-rent-title {
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  border: 1.5px solid #e5e7eb;
+  border: 1px solid #e5e7eb;
   border-radius: 50px;
   font-size: 16px;
   font-weight: 500;
@@ -214,7 +216,7 @@ h3.ewr-rent-title {
   align-items: center;
   justify-content: space-between;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 400;
   color: #132147;
   margin-bottom: 8px;
 }
@@ -222,7 +224,7 @@ h3.ewr-rent-title {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: #16a34a;
   background: rgba(34,197,94,0.12);
@@ -287,7 +289,7 @@ h3.ewr-rent-title {
 }
 .ewr-mode-btn {
   flex: 1;
-  padding: 13px 16px;
+  padding: 14px;
   text-align: center;
   font-size: 16px;
   font-weight: 500;
@@ -393,19 +395,17 @@ h3.ewr-rent-title {
   text-align: center;
 }
 
-/* Actions — sticky at panel bottom */
+/* Actions */
 .ewr-actions {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
   gap: 12px;
-  padding: 28px 48px;
-  margin-bottom: 0;
+  padding-top: 28px;
+  margin-top: auto;
+  margin-bottom: 2px;
   border-top: 1px solid #f3f4f6;
-  background: #fff;
-  flex-shrink: 0;
 }
 .ewr-btn-back {
-  flex: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -423,7 +423,6 @@ h3.ewr-rent-title {
 }
 .ewr-btn-back:hover { border-color: #132147; color: #132147; }
 .ewr-btn-continue {
-  flex: 2;
   padding: 14px;
   background: #132147;
   outline: none;
@@ -464,15 +463,15 @@ h3.ewr-rent-title {
   .ewr-rs-lbl { font-size: 8px; letter-spacing: 0.4px; margin-bottom: 2px; }
   .ewr-rs-val { font-size: 16px; line-height: 1.1; }
   .ewr-panel-right { position: fixed; top: 30vh; left: 0; right: 0; bottom: 0; height: auto; overflow-y: auto; }
-  .ewr-panel-right-inner { padding: 16px 16px 16px; }
-  .ewr-actions { padding: 12px 16px 28px; }
+  .ewr-panel-right-inner { padding: 16px 16px 28px; }
+  .ewr-actions { padding-top: 16px; gap: 8px; }
 }
 
 @media (max-width: 810px) {
   .ewr-title { font-size: 1.3rem; }
-  .ewr-subtitle { font-size: 14px; }
+  .ewr-subtitle { font-size: 16px; }
   .ewr-label { font-size: 16px; }
-  .ewr-inp, .ewr-input-pre { font-size: 14px; padding: 10px 14px; }
+  .ewr-inp, .ewr-input-pre { font-size: 14px; padding: 11px 14px; }
   .ewr-mode-btn { font-size: 14px; padding: 10px; }
   .ewr-btn-back, .ewr-btn-continue { font-size: 14px; }
   .ewr-topbar { margin-bottom: 16px; }

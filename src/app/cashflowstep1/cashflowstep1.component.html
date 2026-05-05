@@ -102,7 +102,7 @@
           <img src="/assets/Frame 1000003040.svg" alt="Back" width="20" height="20">
           Back
         </button>
-        <button class="btn-cont" (click)="next()">Continue</button>
+        <button class="btn-cont" [class.btn-cont--active]="!!City" (click)="next()">Continue</button>
       </div>
 
     </div>

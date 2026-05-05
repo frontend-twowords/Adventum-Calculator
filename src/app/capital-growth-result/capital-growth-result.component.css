@@ -16,24 +16,24 @@
   align-items: flex-start;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
   padding-bottom: 24px;
 }
-.cgr-title-row { display: flex; align-items: flex-start; gap: 14px; }
-.cgr-accent-bar { width: 5px; min-height: 44px; background: #22c55e; border-radius: 3px; flex-shrink: 0; margin-top: 2px; }
+.cgr-title-row { display: flex; align-items: flex-start; gap: 22px; }
+.cgr-accent-bar { width: 8px; align-self: stretch; background: rgba(255,255,255,0.20); border-radius: 10px; flex-shrink: 0; }
 .cgr-title {
   font-family: 'Inter Display', 'Inter', sans-serif;
   font-size: 2rem;
-  font-weight: 700;
+  font-weight: 400;
   color: #fff;
   margin: 0 0 4px;
   line-height: 1.4em;
 }
 .cgr-subtitle {
-  font-size: 12px;
-  color: rgba(255,255,255,0.4);
+  font-size: 16px;
+  color: rgba(255,255,255,0.70);
   margin: 0;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   line-height: 1.6em;
 }
 .cgr-header-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -41,13 +41,13 @@
 .cgr-btn-sm {
   display: flex; align-items: center; gap: 6px;
   padding: 9px 18px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50px;
-  background: transparent; font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.6);
+  background: transparent; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.6);
   cursor: pointer; font-family: 'Inter Display', 'Inter', sans-serif; transition: all 0.2s;
 }
 .cgr-btn-sm:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
 .cgr-btn-green {
-  padding: 9px 22px; border-radius: 50px; background: #22c55e; border: none;
-  font-size: 12px; font-weight: 600; color: #fff; cursor: pointer; font-family: 'Inter Display', 'Inter', sans-serif;
+  padding: 9px 20px; border-radius: 50px; background: #22c55e; border: none;
+  font-size: 13px; font-weight: 600; color: #fff; cursor: pointer; font-family: 'Inter Display', 'Inter', sans-serif;
   transition: background 0.2s;
 }
 .cgr-btn-green:hover { background: #16a34a; }
@@ -141,23 +141,25 @@
 
 /* ── Cards ── */
 .cgr-card {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 16px;
-  padding: 24px;
+  background: linear-gradient(137deg, rgba(185,204,255,0.04) 0%, rgba(255,255,255,0.06) 100%);
+  outline: 1px solid rgba(255,255,255,0.15);
+  outline-offset: -1px;
+  border-radius: 10px;
+  backdrop-filter: blur(50px);
+  padding: 28px;
 }
 .cgr-card-title {
   font-family: 'Inter Display', 'Inter', sans-serif;
   font-size: 1.4rem;
-  font-weight: 600;
+  font-weight: 400;
   color: #fff;
   margin: 0 0 4px;
   line-height: 1.4em;
 }
 .cgr-card-sub {
-  font-size: 12px; color: rgba(255,255,255,0.4); margin: 0 0 16px;
+  font-size: 16px; color: rgba(255,255,255,0.55); margin: 0 0 16px;
   padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.07);
-  letter-spacing: -0.02em; line-height: 1.6em;
+  letter-spacing: 0; line-height: 1.6em;
 }
 
 /* ── Assumptions ── */
@@ -168,7 +170,7 @@
 .cgr-assumption-row--last { border-bottom: none; }
 .cgr-assumption-lbl {
   font-size: 16px;
-  color: rgba(255,255,255,0.5);
+  color: rgba(255,255,255,0.70);
   line-height: 1.6em;
 }
 .cgr-assumption-val {
@@ -277,23 +279,19 @@
 
 /* ── Responsive ── */
 @media (max-width: 1200px) {
+  .cgr-header { padding: 20px 20px 0; }
+  .cgr-body { padding: 0 20px 40px; }
   .rp-kpi-row { padding: 20px; gap: 10px; }
+  .cgr-card { padding: 20px; }
   .cgr-title { font-size: 1.8rem; }
   .cgr-card-title { font-size: 1.3rem; }
   .cgr-assumption-lbl, .cgr-assumption-val { font-size: 14px; }
   .cgr-table td { font-size: 14px; }
-}
-
-@media (max-width: 900px) {
-  .cgr-header { padding: 20px 20px 0; }
-  .rp-kpi-row { grid-template-columns: 1fr; padding: 16px 20px; }
-  .rp-kpi { height: auto; }
-  .cgr-body { padding: 0 20px 40px; }
   .rp-footer { padding: 12px 16px; gap: 8px; }
-  .rp-footer-btn { font-size: 16px; padding: 14px 24px; }
 }
 
 @media (max-width: 810px) {
+  .cgr-card { padding: 16px; }
   .cgr-title { font-size: 1.6rem; }
   .cgr-card-title { font-size: 1.2rem; }
   .cgr-assumption-lbl, .cgr-assumption-val { font-size: 14px; }
@@ -307,4 +305,11 @@
   .rp-kpi-note { font-size: 12px; }
   .rp-kpi-note--lg { font-size: 12px; }
   .rp-kpi-val--64 { font-size: 1.4rem; }
+}
+
+@media (max-width: 420px) {
+  .cgr-header { padding: 12px 12px 0; }
+  .cgr-body { padding: 0 12px 40px; }
+  .rp-kpi-row { padding: 0 12px 16px; }
+  .cgr-card { padding: 12px; }
 }

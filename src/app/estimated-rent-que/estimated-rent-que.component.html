@@ -128,6 +128,7 @@
         <div class="ewr-field">
           <div class="ewr-label">
             Gross Rental Yield
+            <span class="app-hint">UK typical: 3.5–5.5%</span>
           </div>
           <div class="ewr-input-wrap">
             <input class="ewr-inp" type="text" id="rentalYeild" autocomplete="off"
@@ -137,7 +138,6 @@
               [(ngModel)]="rentalYeild">
             <span class="ewr-input-suf">% p.a.</span>
           </div>
-          <div class="ewr-field-sub">UK typical: 3.5–5.5%</div>
         </div>
       </div>
 
@@ -157,15 +157,15 @@
         </div>
       </div>
 
-    </div>
+      <!-- Actions -->
+      <div class="ewr-actions">
+        <a [routerLink]="['/estimated-weekly-rent-calculator/step1']" class="ewr-btn-back">
+          <img src="/assets/Frame 1000003040.svg" alt="Back" width="20" height="20">
+          Back
+        </a>
+        <button class="ewr-btn-continue" (click)="next()">Calculate Returns</button>
+      </div>
 
-    <!-- Actions — sticky at bottom -->
-    <div class="ewr-actions">
-      <a [routerLink]="['/estimated-weekly-rent-calculator/step1']" class="ewr-btn-back">
-        <img src="/assets/Frame 1000003040.svg" alt="Back" width="20" height="20">
-        Back
-      </a>
-      <button class="ewr-btn-continue" (click)="next()">Calculate Returns</button>
     </div>
 
   </div>

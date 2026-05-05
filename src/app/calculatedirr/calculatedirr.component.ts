@@ -335,7 +335,7 @@ export class CalculatedirrComponent implements OnInit, AfterViewInit {
         const chartW = chart.chartArea.right - chart.chartArea.left;
         const scale = Math.max(chartW / 240, 1);
         const pctSize = Math.round(12 * scale);
-        // chartArea corners — labels anchor here so they never clip
+        const lineH   = Math.round(pctSize * 1.5); // vertical slot height for collision stacking
         const ca = chart.chartArea;
         const pad = 4;
         const corners: Record<string, { x: number; y: number; ta: CanvasTextAlign; tb: CanvasTextBaseline }> = {
@@ -344,6 +344,9 @@ export class CalculatedirrComponent implements OnInit, AfterViewInit {
           SE: { x: ca.right - pad, y: ca.bottom - pad, ta: 'right', tb: 'bottom' },
           SW: { x: ca.left  + pad, y: ca.bottom - pad, ta: 'left',  tb: 'bottom' },
         };
+        // Track how many labels have already been placed at each corner so
+        // collisions are resolved by stacking inward rather than overlapping.
+        const cornerUsed: Record<string, number> = { NE: 0, NW: 0, SE: 0, SW: 0 };
         chart.data.datasets.forEach(function(dataset: any, i: number) {
           const meta = chart.getDatasetMeta(i);
           if (meta.hidden) return;
@@ -362,13 +365,16 @@ export class CalculatedirrComponent implements OnInit, AfterViewInit {
             // Pick corner by quadrant
             const key = (sinA <= 0 ? 'N' : 'S') + (cosA >= 0 ? 'E' : 'W');
             const corner = corners[key];
-            // Direction from arc center toward the corner
-            const dcx = corner.x - cx;
-            const dcy = corner.y - cy;
-            const dcLen = Math.sqrt(dcx * dcx + dcy * dcy);
-            const dirAngle = Math.atan2(dcy, dcx);
+            const isTop   = key[0] === 'N';
+            const isRight = key[1] === 'E';
+            // Resolve corner collision: stack subsequent labels toward the centre
+            const slotIndex = cornerUsed[key];
+            cornerUsed[key]++;
+            const yOffset = isTop ? slotIndex * lineH : -(slotIndex * lineH);
+            const labelY  = corner.y + yOffset;
             // Clamp direction to this segment's own arc bounds so the line
             // never starts on a neighbouring segment
+            const dirAngle = Math.atan2(corner.y - cy, corner.x - cx);
             const startA = model.startAngle;
             const endA   = model.endAngle;
             let normAngle = dirAngle;
@@ -376,9 +382,8 @@ export class CalculatedirrComponent implements OnInit, AfterViewInit {
             while (normAngle >= startA + 2 * Math.PI) normAngle -= 2 * Math.PI;
             let arcAngle: number;
             if (normAngle <= endA) {
-              arcAngle = dirAngle; // direction falls inside this arc — use it
+              arcAngle = dirAngle;
             } else {
-              // Outside: pick whichever endpoint is angularly closer
               const dToEnd   = normAngle - endA;
               const dToStart = startA + 2 * Math.PI - normAngle;
               arcAngle = dToEnd <= dToStart ? endA : startA;
@@ -389,29 +394,22 @@ export class CalculatedirrComponent implements OnInit, AfterViewInit {
             ctx2.font = `600 ${pctSize}px Inter, sans-serif`;
             const tw = ctx2.measureText(pct).width;
             const th = pctSize;
-            const isTop   = key[0] === 'N';
-            const isRight = key[1] === 'E';
-            // Text bounding box edges
             const tLeft  = isRight ? corner.x - tw : corner.x;
             const tRight = isRight ? corner.x      : corner.x + tw;
-            const tTop   = isTop   ? corner.y      : corner.y - th;
-            const tBot   = isTop   ? corner.y + th : corner.y;
             const isSmall = (val / total) < 0.20;
             let lineX0: number, lineY0: number, meetX: number, meetY: number;
             if (isSmall) {
-              // Small segment: start from outer edge at midAngle (edge-centre of the arc)
               lineX0 = cx + Math.cos(midAngle) * outerR;
               lineY0 = cy + Math.sin(midAngle) * outerR;
-              meetX = Math.max(tLeft,  Math.min(lineX0, tRight));
-              meetY = Math.max(tTop,   Math.min(lineY0, tBot));
+              meetX = Math.max(tLeft, Math.min(lineX0, tRight));
+              meetY = labelY;
             } else {
-              // Normal: start from arc edge, aim at centre of near text edge
               lineX0 = x1;
               lineY0 = y1;
               meetX = isRight ? corner.x - tw / 2 : corner.x + tw / 2;
-              meetY = isTop   ? corner.y + th      : corner.y - th;
+              meetY = isTop   ? labelY + th        : labelY - th;
             }
-            ctx2.strokeStyle = 'rgba(255,255,255,0.35)';
+            ctx2.strokeStyle = 'rgba(255,255,255,0.6)';
             ctx2.lineWidth = 1;
             ctx2.beginPath();
             ctx2.moveTo(lineX0, lineY0);
@@ -419,8 +417,8 @@ export class CalculatedirrComponent implements OnInit, AfterViewInit {
             ctx2.stroke();
             ctx2.fillStyle = '#ffffff';
             ctx2.textAlign = corner.ta;
-            ctx2.textBaseline = corner.tb;
-            ctx2.fillText(pct, corner.x, corner.y);
+            ctx2.textBaseline = isTop ? 'top' : 'bottom';
+            ctx2.fillText(pct, corner.x, labelY);
             ctx2.restore();
           });
         });
@@ -439,8 +437,8 @@ export class CalculatedirrComponent implements OnInit, AfterViewInit {
         labels: ['Net Rental Income', 'FX Appreciation', 'Capital Growth'],
         datasets: [{
           backgroundColor: ['#445F8B', '#2B4069', '#132147'],
-          borderColor: 'transparent',
-          borderWidth: 0,
+          borderColor: 'rgba(255,255,255,0.2)',
+          borderWidth: 2,
           data: [
             Math.max(this.RentalIncome, 0),
             Math.max(fxGrowth, 0),
@@ -486,8 +484,8 @@ export class CalculatedirrComponent implements OnInit, AfterViewInit {
           labels: ['Net Rental Income', 'Capital Growth'],
           datasets: [{
             backgroundColor: ['#445F8B', '#132147'],
-            borderColor: 'transparent',
-            borderWidth: 0,
+            borderColor: 'rgba(255,255,255,0.2)',
+            borderWidth: 2,
             data: [
               Math.max(this.RentalIncomeGBP, 0),
               Math.max(this.capitalAppreciationGBP, 0)
@@ -540,25 +538,29 @@ export class CalculatedirrComponent implements OnInit, AfterViewInit {
             label: 'Initial Investment',
             data: [Math.max(-this.graphInitialInvestmentInHomeCurrency, 0)],
             backgroundColor: 'rgba(255,255,255,0.08)',
-            borderWidth: 0
+            borderColor: 'rgba(255,255,255,0.2)',
+            borderWidth: 2
           },
           {
             label: 'Capital Growth',
             data: [Math.max(this.capitalAppreciation, 0)],
             backgroundColor: '#506E9C',
-            borderWidth: 0
+            borderColor: 'rgba(255,255,255,0.2)',
+            borderWidth: 2
           },
           {
             label: 'FX Appreciation',
             data: [Math.max(fxVal, 0)],
             backgroundColor: 'rgba(45,97,237,0.80)',
-            borderWidth: 0
+            borderColor: 'rgba(255,255,255,0.2)',
+            borderWidth: 2
           },
           {
             label: 'Net Rental Income',
             data: [Math.max(this.RentalIncome, 0)],
             backgroundColor: 'rgba(255,255,255,0.20)',
-            borderWidth: 0
+            borderColor: 'rgba(255,255,255,0.2)',
+            borderWidth: 2
           }
         ]
       },

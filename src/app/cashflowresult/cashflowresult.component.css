@@ -1,7 +1,7 @@
 /* ─── Host ─── */
 :host {
   display: block;
-  background: linear-gradient(134deg, #080E1E 0%, #162C65 100%);
+  background: #0c1a2e;
   min-height: 100vh;
   font-family: 'Inter Display', 'Inter', sans-serif;
   color: #fff;
@@ -20,7 +20,7 @@
 /* ─── HEADER ─── */
 .rp-header {
   background: transparent;
-  padding: 40px 40px 0;
+  padding: 28px 48px 0;
 }
 
 .rp-header__top {
@@ -49,7 +49,7 @@
 
 .rp-title {
   font-size: 2rem;
-  font-weight: 600;
+  font-weight: 400;
   font-family: 'Inter Display', 'Inter', sans-serif;
   color: #fff;
   line-height: 40px;
@@ -57,7 +57,7 @@
 }
 
 .rp-subtitle {
-  font-size: 1.2rem;
+  font-size: 16px;
   font-weight: 400;
   font-family: 'Inter Display', 'Inter', sans-serif;
   color: rgba(255,255,255,0.70);
@@ -78,10 +78,9 @@
   align-items: center;
   gap: 7px;
   font-family: 'Inter Display', 'Inter', sans-serif;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  height: 40px;
-  padding: 0 18px;
+  padding: 9px 18px;
   border-radius: 50px;
   border: none;
   cursor: pointer;
@@ -104,7 +103,7 @@
 
 /* ─── Body ─── */
 .rp-body {
-  padding: 0 40px 120px;
+  padding: 0 48px 40px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -181,7 +180,7 @@
   border-radius: 10px;
   outline: 1px solid rgba(255,255,255,0.15);
   outline-offset: -1px;
-  padding: 24px 24px 32px;
+  padding: 28px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -194,8 +193,8 @@
 }
 
 .rp-card__heading {
-  font-size: 1.2rem;
-  font-weight: 500;
+  font-size: 1.4rem;
+  font-weight: 400;
   font-family: 'Inter Display', 'Inter', sans-serif;
   color: #fff;
   margin: 0;
@@ -206,7 +205,7 @@
   font-size: 16px;
   font-weight: 400;
   font-family: 'Inter Display', 'Inter', sans-serif;
-  color: rgba(255,255,255,0.70);
+  color: rgba(255,255,255,0.55);
   margin: 0;
   line-height: 28px;
 }
@@ -394,21 +393,21 @@
 
 /* ─── Responsive ─── */
 @media (max-width: 1200px) {
+  .rp-header { padding: 20px 20px 0; }
   .rp-kpi__value { font-size: 40px; }
   .rp-kpi-row { gap: 10px; }
+  .rp-card { padding: 20px; }
+  .rp-footer { padding: 12px 16px; gap: 8px; }
 }
 
 @media (max-width: 900px) {
-  .rp-header { padding: 24px 20px 0; }
   .rp-body { padding: 0 20px 120px; }
-  .rp-kpi-row { grid-template-columns: 1fr; }
-  .rp-footer { padding: 12px 16px; gap: 8px; }
-  .rp-footer-btn { font-size: 16px; padding: 14px 24px; }
   .rp-table-header, .rp-table-row { grid-template-columns: 50px 1fr 1fr 1fr 1fr 1fr 1fr; }
   .rp-td, .rp-th { font-size: 14px; }
 }
 
 @media (max-width: 810px) {
+  .rp-card { padding: 16px; }
   .rp-title { font-size: 1.8rem; }
   .rp-subtitle { font-size: 1.0rem; }
   .rp-kpi__value { font-size: 32px; }
@@ -426,7 +425,9 @@
   .rp-kpi-note { font-size: 12px; }
   .rp-kpi-note--lg { font-size: 12px; }
   .rp-kpi-val--64 { font-size: 1.4rem; }
+  .rp-assumptions-card { padding: 16px; }
   .rp-footer-btn { font-size: 13px; padding: 10px 16px; }
+  .rp-header-actions { display: none; }
 
   /* Year-by-Year: replace wide grid table with per-row cards */
   .rp-table-header { display: none; }
@@ -463,4 +464,11 @@
   .rp-td:nth-child(5)::before { content: 'Mortgage'; }
   .rp-td:nth-child(6)::before { content: 'Net Cashflow'; }
   .rp-td:nth-child(7)::before { content: 'Net Yield'; }
+}
+
+@media (max-width: 420px) {
+  .rp-header { padding: 12px 12px 0; }
+  .rp-body { padding: 0 12px 100px; }
+  .rp-card { padding: 12px; }
+  .rp-table-row { padding: 10px 12px; }
 }

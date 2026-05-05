@@ -218,7 +218,7 @@ h3.panel-hero-title strong { font-weight: 400; }
 
 .field-label {
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 400;
   color: #132147;
   font-family: 'Inter Display', 'Inter', sans-serif;
   letter-spacing: -0.02em;
@@ -546,7 +546,7 @@ h3.panel-hero-title strong { font-weight: 400; }
 }
 
 @media (max-width: 810px) {
-  .section-title { font-size: 1.6rem; }
+  .section-title { font-size: 1.3rem; }
   .section-sub { font-size: 16px; }
   .field-label { font-size: 16px; }
   .field-input { padding: 11px 14px; font-size: 14px; }

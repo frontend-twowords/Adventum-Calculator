@@ -119,7 +119,10 @@
 
       <!-- FX Appreciation -->
       <div class="pfx-field">
-        <div class="pfx-label">FX Appreciation p.a.</div>
+        <div class="pfx-label-row">
+          <div class="pfx-label">FX Appreciation p.a.</div>
+          <span class="app-hint">GBP/INR historical: 2–4%</span>
+        </div>
         <div class="pfx-input-wrap">
           <input class="pfx-inp" type="number" id="FXGrowth" autocomplete="off"
             placeholder="e.g. 4"
@@ -128,7 +131,6 @@
             [(ngModel)]="FXGrowth">
           <span class="pfx-input-suf">%</span>
         </div>
-        <div class="pfx-field-sub">GBP/INR historical: 2–4%</div>
       </div>
 
       <!-- Projection Period -->
@@ -144,15 +146,15 @@
         </div>
       </div>
 
-    </div>
+      <!-- Actions -->
+      <div class="pfx-actions">
+        <a [routerLink]="['/']" class="pfx-btn-back">
+          <img src="/assets/Frame 1000003040.svg" alt="Back" width="20" height="20">
+          Back
+        </a>
+        <button class="pfx-btn-continue" (click)="next()">Calculate Returns</button>
+      </div>
 
-    <!-- Actions — sticky at bottom -->
-    <div class="pfx-actions">
-      <a [routerLink]="['/']" class="pfx-btn-back">
-        <img src="/assets/Frame 1000003040.svg" alt="Back" width="20" height="20">
-        Back
-      </a>
-      <button class="pfx-btn-continue" (click)="next()">Calculate Returns</button>
     </div>
 
   </div>

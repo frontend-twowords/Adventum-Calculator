@@ -129,11 +129,11 @@ h3.panel-hero-title strong { font-weight: 400; }
 .buyer-card {
   border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 20px;
 }
-.buyer-card-title { font-size: 1.0rem; font-weight: 600; color: #132147; margin-bottom: 3px; font-family: 'Inter Display', 'Inter', sans-serif; line-height: 1.4em; }
+.buyer-card-title { font-size: 1.0rem; font-weight: 400; color: #132147; margin-bottom: 3px; font-family: 'Inter Display', 'Inter', sans-serif; line-height: 1.4em; }
 .buyer-card-sub { font-size: 16px; color: #9ca3af; margin-bottom: 16px; font-family: 'Inter Display', 'Inter', sans-serif; }
 .buyer-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .buyer-row-labels { flex: 1; min-width: 160px; }
-.buyer-row-label-main { font-size: 1.0rem; font-weight: 500; color: #132147; font-family: 'Inter Display', 'Inter', sans-serif; line-height: 1.4em; }
+.buyer-row-label-main { font-size: 1.0rem; font-weight: 400; color: #132147; font-family: 'Inter Display', 'Inter', sans-serif; line-height: 1.4em; }
 .buyer-row-label-sub { font-size: 16px; color: #9ca3af; margin-top: 2px; font-family: 'Inter Display', 'Inter', sans-serif; letter-spacing: -0.02em; }
 
 /* Toggle pair */
@@ -200,7 +200,7 @@ h3.panel-hero-title strong { font-weight: 400; }
 
 @media (max-width: 810px) {
   .panel-topbar { margin-bottom: 16px; }
-  .section-title { font-size: 1.6rem; }
+  .section-title { font-size: 1.3rem; }
   .section-sub { font-size: 16px; margin-bottom: 16px; }
   .search-input { padding: 11px 16px 11px 40px; font-size: 14px; }
   .area-chip { padding: 7px 14px; font-size: 16px; }

@@ -424,6 +424,13 @@ button:focus {
   flex-shrink: 0;
 }
 
+@media only screen and (max-width: 810px) {
+  .app-hint {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+}
+
 /* ─────────────────────────────────────────────────────────
    TYPOGRAPHY SCALE — Inter Display
    XS: 0–810px  |  S: 810–1200px  |  M: 1200–1920px  |  L: 1920px+

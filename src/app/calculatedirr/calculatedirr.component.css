@@ -275,7 +275,7 @@
   gap: 20px;
 }
 .rp-card-header { margin-bottom: 20px; }
-.rp-card-header h3 { font-size: 1.4rem; font-weight: 600; color: #ffffff; line-height: 1.4em; letter-spacing: 0; margin-bottom: 4px; }
+.rp-card-header h3 { font-size: 1.4rem; font-weight: 400; color: #ffffff; line-height: 1.4em; letter-spacing: 0; margin-bottom: 4px; }
 .rp-card-header p  { font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.55); line-height: 1.6em; letter-spacing: 0; margin: 0; }
 
 /* ── IRR CIRCLES ── */
@@ -310,9 +310,9 @@
   padding: 24px;
 }
 .rp-donut-header { display: flex; flex-direction: column; gap: 4px; }
-.rp-donut-title {
+.rp-donut-title, .rp-donut-title h3 {
   font-size: 1.4rem;
-  font-weight: 600;
+  font-weight: 400;
   color: #ffffff;
   line-height: 1.4em;
   letter-spacing: 0;
@@ -481,16 +481,16 @@
 .rp-journey-pill {
   align-self: stretch;
   min-height: 24px;
-  border-left: 1px solid rgba(255,255,255,0.12);
-  border-right: 1px solid rgba(255,255,255,0.12);
+  border-left: 1px solid rgba(255,255,255,0.2);
+  border-right: 1px solid rgba(255,255,255,0.2);
 }
 .rp-journey-pill--first {
-  border-top: 1px solid rgba(255,255,255,0.12);
+  border-top: 1px solid rgba(255,255,255,0.2);
   border-top-left-radius: 18px;
   border-top-right-radius: 18px;
 }
 .rp-journey-pill--last {
-  border-bottom: 1px solid rgba(255,255,255,0.12);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
   border-bottom-left-radius: 18px;
   border-bottom-right-radius: 18px;
 }
@@ -772,7 +772,7 @@
   flex-wrap: wrap;
   gap: 8px;
 }
-.rp-card-bench-header h3 { font-size: 1.4rem; font-weight: 600; color: #ffffff; line-height: 1.4em; letter-spacing: 0; margin: 0; }
+.rp-card-bench-header h3 { font-size: 1.4rem; font-weight: 400; color: #ffffff; line-height: 1.4em; letter-spacing: 0; margin: 0; }
 .rp-card-bench-header p  { font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.55); line-height: 1.6em; letter-spacing: 0; margin: 0; }
 .rp-bench-pill {
   background: rgba(255,255,255,0.07);
@@ -854,6 +854,7 @@
   flex-shrink: 0;
 }
 .rp-annexure { padding: 0; overflow: hidden; }
+.rp-annexure h3 { font-weight: 400; margin: 0; }
 .rp-annexure-cover {
   background: linear-gradient(135deg, #0c1a2e 0%, #132147 60%, #1a2f5e 100%);
   padding: 32px 36px 24px;
@@ -1019,7 +1020,7 @@
 
 .rp-annexure-table thead th { background: rgba(255,255,255,0.03); }
 .rp-annexure-disclaimer {
-  margin: 0 36px 36px;
+  margin: 36px 36px;
   padding: 24px;
   background: linear-gradient(137deg, rgba(185,204,255,0.04) 0%, rgba(255,255,255,0.06) 100%);
   border-radius: 10px;
@@ -1283,7 +1284,6 @@
   .rp-journey-val-row--exit { font-size: 24px; }
   .rp-donut-chart-wrap canvas { max-width: 640px !important; max-height: 640px !important; }
   .rp-donut-pair { gap: 64px; }
-  .rp-donut-title { font-size: 1.8rem; }
   .rp-donut-lbl { font-size: 15px; }
 }
 
@@ -1307,10 +1307,13 @@
   .rp-stat-card { flex: 1 1 calc(50% - 8px); }
   .rp-outlook-grid { flex-wrap: wrap; }
   .rp-outlook-card { flex: 1 1 calc(50% - 8px); }
-  .rp-annexure-section--two-col { flex-direction: column; }
+  .rp-annexure-section { padding: 0; margin: 24px 0; }
+  .rp-annexure-disclaimer { margin: 0px; }
+  .rp-annexure-section--two-col { flex-direction: column; padding: 0; margin: 24px 0; }
   /* Font overrides — S (1200px) */
+  .rp-annexure-cover {border-radius: 8px;}
   .rp-title { font-size: 1.8rem; }
-  .rp-card-header h3, .rp-donut-title, .rp-ann-card-title, .rp-outlook-title, .rp-cat-title { font-size: 1.3rem; }
+  .rp-card-header h3, .rp-donut-title h3, .rp-ann-card-title, .rp-outlook-title, .rp-cat-title { font-size: 1.3rem; }
   .rp-card-header p, .rp-donut-sub, .rp-ann-card-sub, .rp-annexure-section-sub, .rp-annexure-body, .rp-outlook-body, .rp-cat-body, .rp-ann-row-lbl, .rp-ann-row-val, .bench-row-label, .rp-ann-disclaimer-body { font-size: 14px; }
   .rp-annexure-title, .rp-stat-val { font-size: 1.8rem; }
   .rp-annexure-section-title { font-size: 1.3rem; }
@@ -1336,6 +1339,9 @@
   .rp-card--journey {
     padding: 20px 18px;
   }
+  .rp-irr-note-card {
+    padding: 12px;
+  }
   .rp-card--journey .rp-card-header {
     margin-bottom: 16px;
   }
@@ -1345,7 +1351,7 @@
   .rp-bench-pill { font-size: 11px; }
   /* Journey legend */
   .rp-journey-legend { flex-direction: column; gap: 10px; }
-  .rp-journey-legend-total { margin-left: 0; padding-left: 0; border-left: none; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 12px; width: 100%; }
+  .rp-journey-legend-total { margin-left: 0; padding-left: 0; border-left: none; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 12px; width: 100%; }
   .rp-journey-chart-wrap { height: 260px; }
   .rp-journey-performance {
     min-height: 260px;
@@ -1378,16 +1384,16 @@
   .rp-stat-card { flex: 1 1 100%; padding: 18px 16px; gap: 8px; }
   .rp-ann-rows { gap: 10px; }
   .rp-outlook-grid { flex-direction: column; }
-  .rp-outlook-card { flex: 1 1 100%; }
+  .rp-outlook-card { flex: 1 1 100%; padding: 16px; }
   .rp-cat-grid { grid-template-columns: 1fr; gap: 12px; }
   .rp-cat-card { padding: 16px; gap: 12px; }
   .rp-ann-card { gap: 16px; padding: 16px; }
-  .rp-annexure-cover { padding: 20px 16px 16px; }
-  .rp-annexure-section { padding: 20px 16px; }
-  .rp-annexure-section--two-col { padding: 20px 16px; gap: 12px; }
-  .rp-annexure-disclaimer { margin: 0 16px 16px; padding: 16px; gap: 12px; }
+  .rp-annexure-cover { padding: 20px 16px 16px; border-radius: 8px;}
+  .rp-annexure-section { padding: 0; margin: 24px 0; }
+  .rp-annexure-section--two-col { padding: 0; gap: 12px; margin: 24px 0; }
+  .rp-annexure-disclaimer {margin:0px; gap: 12px; }
   .rp-annexure-body-note { padding: 12px 16px; }
-  .rp-stat-card { padding: 20px 16px; }
+  .rp-stat-card { padding: 16px; }
   /* Regional comparables — card layout (no scroll) */
   .rp-comp-table { overflow-x: visible; display: flex; flex-direction: column; gap: 8px; }
   .rp-comp-col-headers { display: none; }
@@ -1490,7 +1496,7 @@
   .rp-kpi-lbl { font-size: 12px; }
   .rp-kpi-note { font-size: 12px; }
   .rp-kpi-note--lg { font-size: 12px; }
-  .rp-card-header h3, .rp-donut-title, .rp-ann-card-title, .rp-outlook-title, .rp-cat-title { font-size: 1.2rem; }
+  .rp-card-header h3, .rp-donut-title h3, .rp-ann-card-title, .rp-outlook-title, .rp-cat-title { font-size: 1.2rem; }
   .rp-card-header p, .rp-donut-sub, .rp-ann-card-sub, .rp-annexure-section-sub, .rp-annexure-body, .rp-outlook-body, .rp-cat-body, .rp-ann-row-lbl, .rp-ann-row-val, .bench-row-label, .rp-ann-disclaimer-body { font-size: 12px; }
   .rp-annexure-title, .rp-stat-val { font-size: 1.6rem; }
   .rp-annexure-section-title { font-size: 1.2rem; }
